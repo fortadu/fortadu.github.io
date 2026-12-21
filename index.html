@@ -2,46 +2,49 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.png">
 <title>Calculadora de Hospedagem – Hotel Atlântico</title>
 <style>
-:root{color-scheme:light;--fundo:#eaf1f2;--papel:#fff;--tinta:#142b33;--suave:#546b73;--mar:#0d4050;--areia:#efd08a;--linha:#c3d3d7}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fundo:#0b1a20;--papel:#12262e;--tinta:#e6f0f2;--suave:#9db4bb;--mar:#155568;--linha:#2b4651}}
+:root{color-scheme:light;--fundo:#eef2fa;--papel:#fff;--tinta:#0f1a33;--suave:#56617a;--azul:#004394;--destaque:#004394;--linha:#c8d3ea}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fundo:#0a1020;--papel:#121b31;--tinta:#e8edf8;--suave:#a3afc9;--destaque:#9dbbff;--linha:#2a3756}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.5 system-ui,sans-serif}
-header{background:var(--mar);color:#fff;padding:20px;border-bottom:5px solid var(--areia)}
-header div,main{max-width:960px;margin:auto}
-h1{margin:0;font:600 1.7rem Georgia,serif}
+header{background:#fff;color:#4a5570;padding:14px 20px;border-bottom:6px solid var(--azul)}
+#topo,main{max-width:960px;margin:auto}
+h1{margin:0;font:700 clamp(1.25rem,5vw,1.8rem)/1.2 system-ui,sans-serif;color:#004394}
 main{display:grid;gap:20px;padding:20px;align-items:start}
 @media(min-width:760px){main{grid-template-columns:320px 1fr}}
 section{background:var(--papel);border:1px solid var(--linha);border-radius:10px;padding:20px;min-width:0}
 label{display:block;font-weight:600;margin-bottom:14px}
 input,select,button{font:inherit;width:100%;min-height:46px;padding:8px 12px;border-radius:6px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta)}
 button{cursor:pointer;font-weight:600;margin-top:8px}
-button.forte{background:var(--mar);border-color:var(--mar);color:#fff}
+button.forte{background:var(--azul);border-color:var(--azul);color:#fff}
 button:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:3px solid #e0a52e;outline-offset:2px}
-.total{font:700 clamp(2.6rem,9vw,4rem)/1.1 Georgia,serif;margin:4px 0 12px}
+:focus-visible{outline:3px solid #5b8def;outline-offset:2px}
+#topo{display:flex;align-items:center;gap:18px}
+#logo{height:clamp(68px,20vw,100px);width:auto}
+.total{font:700 clamp(2.6rem,9vw,4rem)/1.1 system-ui,sans-serif;margin:4px 0 12px;color:var(--destaque)}
 .noites{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0;padding:0;list-style:none}
 .noites li{border:1px solid var(--linha);border-radius:4px;padding:4px 8px;text-align:center;font-size:.85rem}
-.noites li.fds{background:var(--areia);border-color:var(--areia);color:#3b2b04}
+.noites li.fds{background:var(--azul);border-color:var(--azul);color:#fff}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0}dt{color:var(--suave)}dd{margin:0}
 .aviso{border-left:5px solid #d28a12;padding:4px 14px}
 small{color:var(--suave)}
 </style>
 </head>
 <body>
-<header><div><h1>Calculadora de Hospedagem</h1>Hotel Atlântico, verão 2026/2027</div></header>
+<header><div id="topo"><img id="logo" src="logo.png" alt="Hotéis Atlântico" onerror="this.remove()"><div><h1>Calculadora de Hospedagem</h1>Temporada de verão 2026/2027</div></div></header>
 <main>
 <section>
   <label>Data de entrada<input type="date" id="entrada"></label>
-  <label>Quantidade de diárias<input type="number" id="diarias" min="1" max="90" value="1" inputmode="numeric"></label>
+  <label>Data de saída<input type="date" id="saida"></label>
   <label>Categoria do apartamento<select id="categoria"><option value="">Escolha a categoria</option></select></label>
   <label>Quantidade de hóspedes<select id="hospedes">
     <option value="2">2 pessoas</option><option value="3">3 pessoas</option><option value="1">1 pessoa (6 diárias ou mais)</option></select></label>
   <button class="forte" id="btCalcular">Calcular diária</button>
   <button id="btLimpar">Limpar cotação</button>
 </section>
-<section>
+<section id="painel">
   <div id="resultado" aria-live="polite"></div>
   <button class="forte" id="btCopiar" disabled>Copiar orçamento</button>
 </section>
@@ -58,12 +61,28 @@ const hoje = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Pau
 let texto = '';
 Object.keys(PRECOS.balcao).forEach(c => $('categoria').add(new Option(c, c)));
 
+function maisUm(iso) {
+  const d = new Date(iso + 'T00:00:00Z');
+  if (isNaN(d)) return '';
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+// A saída nunca fica antes do dia seguinte à entrada.
+function ajustarSaida() {
+  const min = maisUm($('entrada').value);
+  if (!min) return;
+  $('saida').min = min;
+  if ($('saida').value < min) $('saida').value = min;
+}
 function mostrar() {
-  const r = calcular({ entrada: $('entrada').value, diarias: Number($('diarias').value), categoria: $('categoria').value, hospedes: Number($('hospedes').value) });
+  const n = calcular.contarDiarias($('entrada').value, $('saida').value);
+  const erro = n === null ? '' : n < 1 ? 'A saída precisa ser depois da entrada.' : n > 90 ? 'O máximo é de 90 diárias por cotação.' : '';
+  const r = calcular({ entrada: $('entrada').value, diarias: n, categoria: $('categoria').value, hospedes: Number($('hospedes').value) });
   texto = '';
   $('btCopiar').textContent = 'Copiar orçamento';
   $('btCopiar').disabled = !r.ok;
-  if (r.incompleto) { $('resultado').innerHTML = `<p>${r.motivo}</p>`; return; }
+  $('painel').hidden = r.incompleto && !erro;
+  if (r.incompleto) { $('resultado').innerHTML = erro && `<p class="aviso">${erro}</p>`; return; }
   const noites = r.noites.map(d => `<li class="${[5,6].includes(d.getUTCDay()) ? 'fds' : ''}">${fmt(d, { weekday: 'short' })}<br>${fmt(d, { day: '2-digit', month: '2-digit' })}</li>`).join('');
   const cortesia = r.saidaCortesia ? `No pacote de 10 diárias pagas, a 11ª é cortesia (saída em ${data(r.saidaCortesia)}, às 12h).` : '';
   const conta = r.ok && (r.porDiaria ? `${r.diarias} × ${moeda(r.porDiaria)} = ${moeda(r.total)}` : `Valor fechado do pacote: ${moeda(r.total)}`);
@@ -80,10 +99,11 @@ function mostrar() {
     r.porDiaria && `Valor por diária: ${moeda(r.porDiaria)}.`, `Total: ${moeda(r.total)}.`, cortesia].filter(Boolean).join('\n');
 }
 function limpar() {
-  $('entrada').value = hoje(); $('diarias').value = 1; $('categoria').value = ''; $('hospedes').value = '2'; mostrar();
+  $('entrada').value = hoje(); $('saida').value = ''; ajustarSaida(); $('categoria').value = ''; $('hospedes').value = '2'; mostrar();
 }
-['entrada','diarias','categoria','hospedes'].forEach(id => $(id).addEventListener('input', mostrar));
-$('btCalcular').onclick = () => { mostrar(); $('resultado').scrollIntoView({ block: 'nearest' }); };
+$('entrada').addEventListener('input', ajustarSaida);
+['entrada','saida','categoria','hospedes'].forEach(id => $(id).addEventListener('input', mostrar));
+$('btCalcular').onclick = () => { if (!$('categoria').value) $('categoria').focus(); mostrar(); $('resultado').scrollIntoView({ block: 'nearest' }); };
 $('btLimpar').onclick = limpar;
 $('btCopiar').onclick = async () => {
   let ok = true;

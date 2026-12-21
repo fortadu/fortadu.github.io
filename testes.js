@@ -13,4 +13,6 @@ for (const [entrada, diarias, hospedes, total] of casos) {
   const r = calcular({ entrada, diarias, hospedes, categoria: 'Pleno' });
   assert.strictEqual(r.ok ? r.total : null, total, `${entrada} ${diarias}d ${hospedes}p`);
 }
+assert.strictEqual(calcular.contarDiarias('2026-12-21', '2026-12-22'), 1);
+assert.strictEqual(calcular.contarDiarias('2026-12-30', '2027-01-02'), 3);
 console.log(casos.length + ' testes passaram');
