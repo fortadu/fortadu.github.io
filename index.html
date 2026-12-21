@@ -1,297 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Lista de Presentes - Erick & Francine</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Hospedagem – Hotel Atlântico</title>
 <style>
-
-:root {
-    --primary: #2bbbad;
-    --primary-light: #e0f7f5;
-    --card: #ffffff;
-    --text: #333;
-}
-
-body {
-    background: var(--primary-light);
-    font-family: sans-serif;
-    margin: 0;
-    font-size: 15px;
-}
-
-header {
-    background: linear-gradient(135deg, #2bbbad, #7edbd3);
-    color: white;
-    text-align: center;
-    padding: 30px 20px;
-    border-bottom-left-radius: 20px;
-    border-bottom-right-radius: 20px;
-}
-
-h1 {
-    font-family: 'Playfair Display';
-    font-size: 24px;
-    margin: 0;
-}
-
-main {
-    padding: 20px 0;
-    max-width: 600px;
-    margin: auto;
-}
-
-ul {
-    padding: 0;
-    margin: 0;
-    list-style: none;
-}
-
-.categoria {
-    font-weight: bold;
-    margin: 25px auto 10px auto;
-    width: 90%;
-}
-
-.presente-item {
-    background: var(--card);
-    margin: 10px auto;
-    padding: 16px;
-    border-radius: 14px;
-    width: 90%;
-    text-align: center;
-    cursor: pointer;
-    position: relative;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    transition: all 0.2s ease;
-}
-
-.presente-item:active {
-    transform: scale(0.97);
-}
-
-/* ITEM MARCADO */
-.presente-item.checked {
-    background: #c7ebe7;
-    color: #555;
-}
-
-/* risco só no nome */
-.presente-item.checked .nome-item {
-    text-decoration: line-through;
-}
-
-/* check */
-.presente-item.checked::after {
-    content: "✔";
-    position: absolute;
-    right: 15px;
-    color: var(--primary);
-}
-
-/* TEXTO "QUEM MARCOU" */
-.quem-marcou {
-    display: block;
-    margin-top: 6px;
-    font-size: 13px;
-    color: #6b6b6b;
-    opacity: 0.8;
-    letter-spacing: 0.3px;
-}
-
-/* garante que NÃO fica riscado */
-.presente-item.checked .quem-marcou {
-    text-decoration: none !important;
-    opacity: 0.7;
-}
-
-/* negrito leve no nome */
-.quem-marcou strong {
-    font-weight: 500;
-}
-
-/* MODAL */
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.4);
-    justify-content: center;
-    align-items: center;
-}
-
-.modal-content {
-    background: white;
-    padding: 20px;
-    border-radius: 14px;
-    width: 85%;
-    max-width: 320px;
-    text-align: center;
-    animation: zoomIn 0.2s ease;
-}
-
-@keyframes zoomIn {
-    from { opacity: 0; transform: scale(0.9);}
-    to { opacity: 1; transform: scale(1);}
-}
-
-.modal button {
-    padding: 10px;
-    border: none;
-    border-radius: 8px;
-    margin: 5px;
-    cursor: pointer;
-}
-
-.btn-primary {
-    background: var(--primary);
-    color: white;
-}
-
+:root{color-scheme:light;--fundo:#eaf1f2;--papel:#fff;--tinta:#142b33;--suave:#546b73;--mar:#0d4050;--areia:#efd08a;--linha:#c3d3d7}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fundo:#0b1a20;--papel:#12262e;--tinta:#e6f0f2;--suave:#9db4bb;--mar:#155568;--linha:#2b4651}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--mar);color:#fff;padding:20px;border-bottom:5px solid var(--areia)}
+header div,main{max-width:960px;margin:auto}
+h1{margin:0;font:600 1.7rem Georgia,serif}
+main{display:grid;gap:20px;padding:20px;align-items:start}
+@media(min-width:760px){main{grid-template-columns:320px 1fr}}
+section{background:var(--papel);border:1px solid var(--linha);border-radius:10px;padding:20px;min-width:0}
+label{display:block;font-weight:600;margin-bottom:14px}
+input,select,button{font:inherit;width:100%;min-height:46px;padding:8px 12px;border-radius:6px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta)}
+button{cursor:pointer;font-weight:600;margin-top:8px}
+button.forte{background:var(--mar);border-color:var(--mar);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #e0a52e;outline-offset:2px}
+.total{font:700 clamp(2.6rem,9vw,4rem)/1.1 Georgia,serif;margin:4px 0 12px}
+.noites{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0;padding:0;list-style:none}
+.noites li{border:1px solid var(--linha);border-radius:4px;padding:4px 8px;text-align:center;font-size:.85rem}
+.noites li.fds{background:var(--areia);border-color:var(--areia);color:#3b2b04}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0}dt{color:var(--suave)}dd{margin:0}
+.aviso{border-left:5px solid #d28a12;padding:4px 14px}
+small{color:var(--suave)}
 </style>
 </head>
-
 <body>
-
-<header>
-<h1>Lista de Presentes<br>Erick & Francine</h1>
-</header>
-
+<header><div><h1>Calculadora de Hospedagem</h1>Hotel Atlântico, verão 2026/2027</div></header>
 <main>
-<ul id="lista-presentes"></ul>
+<section>
+  <label>Data de entrada<input type="date" id="entrada"></label>
+  <label>Quantidade de diárias<input type="number" id="diarias" min="1" max="90" value="1" inputmode="numeric"></label>
+  <label>Categoria do apartamento<select id="categoria"><option value="">Escolha a categoria</option></select></label>
+  <label>Quantidade de hóspedes<select id="hospedes">
+    <option value="2">2 pessoas</option><option value="3">3 pessoas</option><option value="1">1 pessoa (6 diárias ou mais)</option></select></label>
+  <button class="forte" id="btCalcular">Calcular diária</button>
+  <button id="btLimpar">Limpar cotação</button>
+</section>
+<section>
+  <div id="resultado" aria-live="polite"></div>
+  <button class="forte" id="btCopiar" disabled>Copiar orçamento</button>
+</section>
 </main>
+<script src="precos.js"></script>
+<script src="regras.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const moeda = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const fmt = (d, o) => d.toLocaleDateString('pt-BR', { timeZone: 'UTC', ...o });
+const data = d => fmt(d, { day: '2-digit', month: '2-digit', year: 'numeric' });
+const longa = d => `${fmt(d, { weekday: 'long' })}, ${data(d)}`;
+const hoje = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+let texto = '';
+Object.keys(PRECOS.balcao).forEach(c => $('categoria').add(new Option(c, c)));
 
-<!-- MODAIS -->
-
-<div id="modalDesmarcar" class="modal">
-  <div class="modal-content">
-    <p>Esse presente já foi escolhido por alguém 🎁<br><br>
-    Se não foi você mesmo que marcou primeiro, por favor não desmarque 🙏</p>
-    <button id="cancelarDesmarcar">Cancelar</button>
-    <button id="confirmarDesmarcar" class="btn-primary">Fui eu, mudei de ideia</button>
-  </div>
-</div>
-
-<div id="modalConfirmar" class="modal">
-  <div class="modal-content">
-    <p id="textoConfirmar"></p>
-    <button id="cancelarConfirmar">Cancelar</button>
-    <button id="confirmarSim" class="btn-primary">Sim</button>
-  </div>
-</div>
-
-<div id="modalNome" class="modal">
-  <div class="modal-content">
-    <p>Quer se identificar? 😊</p>
-    <input id="inputNome" placeholder="Seu nome"
-      style="width:100%; padding:8px; margin:10px 0; border-radius:8px; border:1px solid #ccc;" />
-    <button id="naoIdentificar">Não quero me identificar</button>
-    <button id="confirmarNome" class="btn-primary">Confirmar</button>
-  </div>
-</div>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
-import {
-  getFirestore,
-  collection,
-  onSnapshot,
-  doc,
-  updateDoc,
-  query,
-  orderBy,
-  addDoc,
-  getDocs
-} from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
-
-const firebaseConfig = {
-    apiKey: "AIzaSyB0FNd2sdqLARe3HfdFNv5yhQpIN9AQZNI",
-    authDomain: "lista-presentes-casament-a314f.firebaseapp.com",
-    projectId: "lista-presentes-casament-a314f"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-const lista = document.getElementById('lista-presentes');
-
-let docSelecionado = null;
-let nomeAtual = "";
-
-function criarItem(id, nome, marcado, categoria, quem) {
-
-    if (categoria) {
-        const li = document.createElement('li');
-        li.className = 'categoria';
-        li.innerText = nome;
-        return li;
-    }
-
-    const li = document.createElement('li');
-    li.className = 'presente-item';
-    if (marcado) li.classList.add('checked');
-
-    li.innerHTML = `
-        <div class="nome-item">${nome}</div>
-        ${quem ? `<small class="quem-marcou">👤 <strong>${quem}</strong></small>` : ""}
-    `;
-
-    li.addEventListener('click', () => {
-        docSelecionado = doc(db, 'presentes', id);
-        nomeAtual = nome;
-
-        if (marcado) {
-            modalDesmarcar.style.display = "flex";
-        } else {
-            textoConfirmar.innerText =
-                `Tem certeza que quer nos presentear com "${nome}"?`;
-            modalConfirmar.style.display = "flex";
-        }
-    });
-
-    return li;
+function mostrar() {
+  const r = calcular({ entrada: $('entrada').value, diarias: Number($('diarias').value), categoria: $('categoria').value, hospedes: Number($('hospedes').value) });
+  texto = '';
+  $('btCopiar').textContent = 'Copiar orçamento';
+  $('btCopiar').disabled = !r.ok;
+  if (r.incompleto) { $('resultado').innerHTML = `<p>${r.motivo}</p>`; return; }
+  const noites = r.noites.map(d => `<li class="${[5,6].includes(d.getUTCDay()) ? 'fds' : ''}">${fmt(d, { weekday: 'short' })}<br>${fmt(d, { day: '2-digit', month: '2-digit' })}</li>`).join('');
+  const cortesia = r.saidaCortesia ? `No pacote de 10 diárias pagas, a 11ª é cortesia (saída em ${data(r.saidaCortesia)}, às 12h).` : '';
+  const conta = r.ok && (r.porDiaria ? `${r.diarias} × ${moeda(r.porDiaria)} = ${moeda(r.total)}` : `Valor fechado do pacote: ${moeda(r.total)}`);
+  $('resultado').innerHTML =
+    (r.ok ? `<div>Total da hospedagem</div><div class="total">${moeda(r.total)}</div><strong>${r.tarifa}</strong><br><small>${r.porque} ${conta}.</small>`
+          : `<div class="aviso"><h2>Conferir manualmente</h2><p>${r.motivo}</p></div>`) +
+    (cortesia ? `<p><strong>${cortesia}</strong></p>` : '') + (r.obs ? `<p class="aviso">${r.obs}</p>` : '') +
+    `<ul class="noites" aria-label="Noites da hospedagem">${noites}</ul><dl>
+     <dt>Entrada</dt><dd>${longa(r.ini)}, às 14h</dd><dt>Saída</dt><dd>${longa(r.saida)}, às 12h</dd>
+     <dt>Diárias</dt><dd>${r.diarias}</dd><dt>Apartamento</dt><dd>${r.categoria}</dd><dt>Hóspedes</dt><dd>${r.hospedes}</dd>
+     ${r.porDiaria ? `<dt>Por diária</dt><dd>${moeda(r.porDiaria)}</dd>` : ''}</dl>`;
+  if (r.ok) texto = ['Orçamento – Hotel Atlântico', `Entrada: ${longa(r.ini)}, às 14h.`, `Saída: ${longa(r.saida)}, às 12h.`,
+    `Apartamento: ${r.categoria}.`, `Hóspedes: ${r.hospedes}.`, `Tarifa: ${r.tarifa}.`,
+    r.porDiaria && `Valor por diária: ${moeda(r.porDiaria)}.`, `Total: ${moeda(r.total)}.`, cortesia].filter(Boolean).join('\n');
 }
-
-onSnapshot(query(collection(db, 'presentes'), orderBy('ordem')), (snapshot) => {
-    lista.innerHTML = '';
-    snapshot.forEach(docSnap => {
-        const d = docSnap.data();
-        lista.appendChild(criarItem(docSnap.id, d.nome, d.marcado, d.categoria, d.quem));
-    });
-});
-
-/* DESMARCAR */
-cancelarDesmarcar.onclick = () => modalDesmarcar.style.display = "none";
-
-confirmarDesmarcar.onclick = async () => {
-    await updateDoc(docSelecionado, { marcado: false, quem: "" });
-    modalDesmarcar.style.display = "none";
+function limpar() {
+  $('entrada').value = hoje(); $('diarias').value = 1; $('categoria').value = ''; $('hospedes').value = '2'; mostrar();
+}
+['entrada','diarias','categoria','hospedes'].forEach(id => $(id).addEventListener('input', mostrar));
+$('btCalcular').onclick = () => { mostrar(); $('resultado').scrollIntoView({ block: 'nearest' }); };
+$('btLimpar').onclick = limpar;
+$('btCopiar').onclick = async () => {
+  let ok = true;
+  try { await navigator.clipboard.writeText(texto); }
+  catch {
+    const t = document.body.appendChild(document.createElement('textarea'));
+    t.value = texto; t.select(); ok = document.execCommand('copy'); t.remove();
+  }
+  $('btCopiar').textContent = ok ? 'Orçamento copiado' : 'Não foi possível copiar';
 };
-
-/* CONFIRMAR */
-cancelarConfirmar.onclick = () => modalConfirmar.style.display = "none";
-
-confirmarSim.onclick = () => {
-    modalConfirmar.style.display = "none";
-    modalNome.style.display = "flex";
-};
-
-/* NOME */
-naoIdentificar.onclick = async () => {
-    await updateDoc(docSelecionado, { marcado: true, quem: "" });
-    modalNome.style.display = "none";
-};
-
-confirmarNome.onclick = async () => {
-    const nome = document.getElementById('inputNome').value;
-    await updateDoc(docSelecionado, { marcado: true, quem: nome });
-    modalNome.style.display = "none";
-};
-
+limpar();
 </script>
-
 </body>
 </html>
