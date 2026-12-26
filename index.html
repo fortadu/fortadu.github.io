@@ -10,43 +10,48 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.5 system-ui,sans-serif}
 header{background:#fff;color:#4a5570;padding:14px 20px;border-bottom:6px solid var(--azul)}
-#topo,main{max-width:960px;margin:auto}
-h1{margin:0;font:700 clamp(1.25rem,5vw,1.8rem)/1.2 system-ui,sans-serif;color:#004394}
-main{display:grid;gap:20px;padding:20px;align-items:start}
-@media(min-width:760px){main{grid-template-columns:320px 1fr}}
-section{background:var(--papel);border:1px solid var(--linha);border-radius:10px;padding:20px;min-width:0}
-label{display:block;font-weight:600;margin-bottom:14px}
-input,select,button{font:inherit;width:100%;min-height:46px;padding:8px 12px;border-radius:6px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta)}
-button{cursor:pointer;font-weight:600;margin-top:8px}
+#topo,main{max-width:1100px;margin:auto}
+#topo{display:flex;align-items:center;gap:18px}
+#logo{height:clamp(64px,10vw,96px);width:auto}
+h1{margin:0;font:700 clamp(1.2rem,4.5vw,1.8rem)/1.2 system-ui,sans-serif;color:#004394}
+main{display:grid;gap:20px;padding:20px}
+section{background:var(--papel);border:1px solid var(--linha);border-radius:12px;padding:20px;min-width:0}
+.campos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+label{display:block;font-weight:600}
+input,select,button{font:inherit;width:100%;min-height:50px;padding:8px 12px;margin-top:6px;border-radius:8px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta)}
+.viajante{display:flex;gap:14px;align-items:center;margin:16px 0;padding:12px 16px;border:2px solid var(--linha);border-radius:10px;cursor:pointer}
+.viajante input{width:30px;min-height:30px;margin:0;flex:none;accent-color:var(--azul)}
+.viajante small{display:block;font-weight:400;color:var(--suave)}
+.viajante:has(input:checked){border-color:var(--azul);background:color-mix(in srgb,var(--azul) 10%,var(--papel))}
+.viajante:has(input:disabled){opacity:.5;cursor:default}
+button{cursor:pointer;font-weight:600}
 button.forte{background:var(--azul);border-color:var(--azul);color:#fff}
 button:disabled{opacity:.45;cursor:default}
+@media(min-width:700px){.botoes button{width:auto;min-width:260px}}
 :focus-visible{outline:3px solid #5b8def;outline-offset:2px}
-#topo{display:flex;align-items:center;gap:18px}
-#logo{height:clamp(68px,20vw,100px);width:auto}
-.total{font:700 clamp(2.6rem,9vw,4rem)/1.1 system-ui,sans-serif;margin:4px 0 12px;color:var(--destaque)}
-.noites{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0;padding:0;list-style:none}
-.noites li{border:1px solid var(--linha);border-radius:4px;padding:4px 8px;text-align:center;font-size:.85rem}
-.noites li.fds{background:var(--azul);border-color:var(--azul);color:#fff}
-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0}dt{color:var(--suave)}dd{margin:0}
-.aviso{border-left:5px solid #d28a12;padding:4px 14px}
-small{color:var(--suave)}
+.colunas{display:grid;gap:12px 40px;align-items:center}
+@media(min-width:800px){.colunas.dupla{grid-template-columns:1fr 1fr}section{padding:28px}}
+.total{font:800 clamp(2.8rem,10vw,4.5rem)/1.1 system-ui,sans-serif;color:var(--destaque)}
+.itens{list-style:none;margin:0;padding:0}
+.itens li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--linha);font-size:1.1rem}
 </style>
 </head>
 <body>
 <header><div id="topo"><img id="logo" src="logo.png" alt="Hotéis Atlântico" onerror="this.remove()"><div><h1>Calculadora de Hospedagem</h1>Temporada de verão 2026/2027</div></div></header>
 <main>
 <section>
-  <label>Data de entrada<input type="date" id="entrada"></label>
-  <label>Data de saída<input type="date" id="saida"></label>
-  <label>Categoria do apartamento<select id="categoria"><option value="">Escolha a categoria</option></select></label>
-  <label>Quantidade de hóspedes<select id="hospedes">
-    <option value="2">2 pessoas</option><option value="3">3 pessoas</option><option value="1">1 pessoa (6 diárias ou mais)</option></select></label>
-  <button class="forte" id="btCalcular">Calcular diária</button>
-  <button id="btLimpar">Limpar cotação</button>
+  <div class="campos">
+    <label>Data de entrada<input type="date" id="entrada"></label>
+    <label>Data de saída<input type="date" id="saida"></label>
+    <label>Categoria do apartamento<select id="categoria"><option value="">Escolha a categoria</option></select></label>
+    <label>Quantidade de hóspedes<select id="hospedes"><option value="1">1 pessoa</option><option value="2">2 pessoas</option><option value="3">3 pessoas</option></select></label>
+  </div>
+  <label class="viajante"><input type="checkbox" id="viajante"><span>Viajante<small>Já ficou 6 diárias no hotel (conferir no histórico)</small></span></label>
+  <div class="botoes"><button class="forte" id="btCalcular">Calcular diária</button></div>
 </section>
-<section id="painel">
+<section id="painel" hidden>
   <div id="resultado" aria-live="polite"></div>
-  <button class="forte" id="btCopiar" disabled>Copiar orçamento</button>
+  <div class="botoes"><button class="forte" id="btCopiar" disabled>Copiar orçamento</button></div>
 </section>
 </main>
 <script src="precos.js"></script>
@@ -58,6 +63,8 @@ const fmt = (d, o) => d.toLocaleDateString('pt-BR', { timeZone: 'UTC', ...o });
 const data = d => fmt(d, { day: '2-digit', month: '2-digit', year: 'numeric' });
 const longa = d => `${fmt(d, { weekday: 'long' })}, ${data(d)}`;
 const hoje = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+const rotulo = ([q, v, nota]) => v ? `${q} ${q > 1 ? 'diárias' : 'diária'}${nota ? ', ' + nota : ''}` : nota;
+const valor = ([q, v]) => v ? moeda(v) + (q > 1 ? ' cada' : '') : 'Cortesia';
 let texto = '';
 Object.keys(PRECOS.balcao).forEach(c => $('categoria').add(new Option(c, c)));
 
@@ -75,36 +82,30 @@ function ajustarSaida() {
   if ($('saida').value < min) $('saida').value = min;
 }
 function mostrar() {
+  const tres = $('hospedes').value === '3'; // não existe tarifa viajante para 3 pessoas
+  $('viajante').disabled = tres;
+  if (tres) $('viajante').checked = false;
   const n = calcular.contarDiarias($('entrada').value, $('saida').value);
   const erro = n === null ? '' : n < 1 ? 'A saída precisa ser depois da entrada.' : n > 90 ? 'O máximo é de 90 diárias por cotação.' : '';
-  const r = calcular({ entrada: $('entrada').value, diarias: n, categoria: $('categoria').value, hospedes: Number($('hospedes').value) });
+  const r = calcular({ entrada: $('entrada').value, diarias: n, categoria: $('categoria').value,
+    hospedes: Number($('hospedes').value), viajante: $('viajante').checked });
   texto = '';
   $('btCopiar').textContent = 'Copiar orçamento';
   $('btCopiar').disabled = !r.ok;
   $('painel').hidden = r.incompleto && !erro;
-  if (r.incompleto) { $('resultado').innerHTML = erro && `<p class="aviso">${erro}</p>`; return; }
-  const noites = r.noites.map(d => `<li class="${[5,6].includes(d.getUTCDay()) ? 'fds' : ''}">${fmt(d, { weekday: 'short' })}<br>${fmt(d, { day: '2-digit', month: '2-digit' })}</li>`).join('');
+  if (r.incompleto) { $('resultado').innerHTML = erro && `<p><strong>${erro}</strong></p>`; return; }
+  const lista = r.diarias > 1 ? `<ul class="itens">${r.valores.map(g => `<li><span>${rotulo(g)}</span><strong>${valor(g)}</strong></li>`).join('')}</ul>` : '';
   const cortesia = r.saidaCortesia ? `No pacote de 10 diárias pagas, a 11ª é cortesia (saída em ${data(r.saidaCortesia)}, às 12h).` : '';
-  const conta = r.ok && (r.porDiaria ? `${r.diarias} × ${moeda(r.porDiaria)} = ${moeda(r.total)}` : `Valor fechado do pacote: ${moeda(r.total)}`);
-  $('resultado').innerHTML =
-    (r.ok ? `<div>Total da hospedagem</div><div class="total">${moeda(r.total)}</div><strong>${r.tarifa}</strong><br><small>${r.porque} ${conta}.</small>`
-          : `<div class="aviso"><h2>Conferir manualmente</h2><p>${r.motivo}</p></div>`) +
-    (cortesia ? `<p><strong>${cortesia}</strong></p>` : '') + (r.obs ? `<p class="aviso">${r.obs}</p>` : '') +
-    `<ul class="noites" aria-label="Noites da hospedagem">${noites}</ul><dl>
-     <dt>Entrada</dt><dd>${longa(r.ini)}, às 14h</dd><dt>Saída</dt><dd>${longa(r.saida)}, às 12h</dd>
-     <dt>Diárias</dt><dd>${r.diarias}</dd><dt>Apartamento</dt><dd>${r.categoria}</dd><dt>Hóspedes</dt><dd>${r.hospedes}</dd>
-     ${r.porDiaria ? `<dt>Por diária</dt><dd>${moeda(r.porDiaria)}</dd>` : ''}</dl>`;
-  if (r.ok) texto = ['Orçamento – Hotel Atlântico', `Entrada: ${longa(r.ini)}, às 14h.`, `Saída: ${longa(r.saida)}, às 12h.`,
-    `Apartamento: ${r.categoria}.`, `Hóspedes: ${r.hospedes}.`, `Tarifa: ${r.tarifa}.`,
-    r.porDiaria && `Valor por diária: ${moeda(r.porDiaria)}.`, `Total: ${moeda(r.total)}.`, cortesia].filter(Boolean).join('\n');
-}
-function limpar() {
-  $('entrada').value = hoje(); $('saida').value = ''; ajustarSaida(); $('categoria').value = ''; $('hospedes').value = '2'; mostrar();
+  $('resultado').innerHTML = `<div class="colunas ${lista ? 'dupla' : ''}"><div><div>Total da hospedagem</div><div class="total">${moeda(r.total)}</div></div>${lista}</div>`
+    + (cortesia ? `<p><strong>${cortesia}</strong></p>` : '');
+  const det = r.valores.length === 1 ? [`Valor por diária: ${moeda(r.valores[0][1])}.`] : r.valores.map(g => `${rotulo(g)}: ${valor(g)}.`);
+  texto = ['Orçamento – Hotel Atlântico', `Entrada: ${longa(r.ini)}, às 14h.`, `Saída: ${longa(r.saida)}, às 12h.`,
+    `Apartamento: ${r.categoria}.`, `Hóspedes: ${r.hospedes}.`, `Tarifa: ${r.tarifa}.`, ...det, `Total: ${moeda(r.total)}.`, cortesia]
+    .filter(Boolean).join('\n');
 }
 $('entrada').addEventListener('input', ajustarSaida);
-['entrada','saida','categoria','hospedes'].forEach(id => $(id).addEventListener('input', mostrar));
+['entrada','saida','categoria','hospedes','viajante'].forEach(id => $(id).addEventListener('input', mostrar));
 $('btCalcular').onclick = () => { if (!$('categoria').value) $('categoria').focus(); mostrar(); $('resultado').scrollIntoView({ block: 'nearest' }); };
-$('btLimpar').onclick = limpar;
 $('btCopiar').onclick = async () => {
   let ok = true;
   try { await navigator.clipboard.writeText(texto); }
@@ -114,7 +115,7 @@ $('btCopiar').onclick = async () => {
   }
   $('btCopiar').textContent = ok ? 'Orçamento copiado' : 'Não foi possível copiar';
 };
-limpar();
+$('entrada').value = hoje(); $('saida').value = ''; ajustarSaida(); mostrar();
 </script>
 </body>
 </html>

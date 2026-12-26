@@ -4,7 +4,7 @@ const PRECOS = (() => {
   const b = (sexSab, fds2, semana1, semanaMais, viajante) => ({ sexSab, fds2, semana1, semanaMais, viajante });
   // Pacotes (TOTAL da hospedagem): [DBL, TPL]
   const p = (d10, d7, d5, d3) => ({ 10: d10, 7: d7, 5: d5, 3: d3 });
-  // Diária no pacote [10, 7, 3 a 6 c/ fim de semana]: só consulta, não entra no cálculo
+  // Diária no pacote [10, 7, 3 a 6], cada uma [DBL, TPL]
   const c = (d10, d7, d3a6) => ({ d10, d7, d3a6 });
   return {
     balcao: {
@@ -23,7 +23,7 @@ const PRECOS = (() => {
       'Luxo Sacada': p([4830,5180],[3574,3833],[2657,2849],[1594,1709]),
       'Suíte':       p([5530,5880],[4092,4351],[3042,3234],[1825,1940])
     },
-    consultaDiariaNoPacote: {
+    diariaNoPacote: {
       'Pleno':       c([399,434],[422,459],[439,477]),
       'Luxo Meio':   c([413,448],[437,474],[454,493]),
       'Sacada Meio': c([462,497],[488,525],[508,547]),
