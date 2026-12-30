@@ -17,4 +17,7 @@ for (const [entrada, diarias, hospedes, total, viajante] of casos) {
 }
 assert.strictEqual(calcular({ entrada: '2026-12-17', diarias: 2, hospedes: 2, categoria: 'Pleno' }).valores.length, 2);
 assert.strictEqual(calcular.contarDiarias('2026-12-21', '2026-12-22'), 1);
+const s4 = (entrada, diarias) => calcular({ entrada, diarias, hospedes: 4, categoria: 'Suíte' }).total;
+assert.deepStrictEqual([s4('2026-12-13', 1), s4('2026-12-11', 2), s4('2026-12-11', 3), s4('2026-12-14', 11), s4('2026-12-14', 12)], [764, 1696, 2090, 6380, 7018]);
+assert.ok(calcular({ entrada: '2026-12-14', diarias: 2, hospedes: 4, categoria: 'Pleno' }).incompleto);
 console.log(casos.length + ' testes passaram');

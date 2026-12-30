@@ -10,7 +10,7 @@
     const d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3]));
     return d.toISOString().slice(0, 10) === iso ? d : null;
   }
-  function calcular({ entrada, diarias: n, categoria, hospedes, viajante }) {
+  function tarifa({ entrada, diarias: n, categoria, hospedes, viajante }) {
     const ini = lerData(entrada);
     if (!ini || !Number.isInteger(n) || n < 1 || n > 90 || !P.balcao[categoria] || ![1,2,3].includes(hospedes))
       return { ok: false, incompleto: true };
@@ -53,6 +53,16 @@
     if (n === 2 && s0 > 4) return porDiaria('Fim de semana, 2 diárias', B.fds2[i]);
     if (n === 2 && s0 === 4) return fim('Quinta e sexta', [[1, B.semana1[i], 'quinta'], [1, B.sexSab[i], 'sexta']]);
     return porDiaria('Meio de semana, mais de 1 diária', B.semanaMais[i]);
+  }
+  // 4 pessoas (só Suíte): valor de 3 pessoas + adicional por diária paga (a cortesia não cobra).
+  function calcular(p) {
+    const quatro = p.hospedes === 4;
+    if (quatro && p.categoria !== 'Suíte') return { ok: false, incompleto: true };
+    const r = tarifa(quatro ? { ...p, hospedes: 3 } : p);
+    if (!quatro || !r.ok) return r;
+    const add = P.adicionalPessoa, pagas = r.valores.reduce((s, [q, v]) => s + (v ? q : 0), 0);
+    return { ...r, hospedes: 4, tarifa: `${r.tarifa} + R$ ${add} por diária (pessoa adicional)`,
+      total: r.total + add * pagas, valores: r.valores.map(([q, v, t]) => [q, v ? v + add : 0, t]) };
   }
   calcular.contarDiarias = (entrada, saida) => {
     const a = lerData(entrada), b = lerData(saida);

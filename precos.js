@@ -7,6 +7,7 @@ const PRECOS = (() => {
   // Diária no pacote [10, 7, 3 a 6], cada uma [DBL, TPL]
   const c = (d10, d7, d3a6) => ({ d10, d7, d3a6 });
   return {
+    adicionalPessoa: 50, // 4ª pessoa (só Suíte): R$ por diária paga, somado ao valor de 3 pessoas
     balcao: {
       'Pleno':       b([570,620],[542,589],[485,527],[422,459],[314,341]),
       'Luxo Meio':   b([590,640],[561,608],[502,544],[437,474],[325,352]),
