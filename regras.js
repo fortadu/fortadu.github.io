@@ -54,10 +54,9 @@
     if (n === 2 && s0 === 4) return fim('Quinta e sexta', [[1, B.semana1[i], 'quinta'], [1, B.sexSab[i], 'sexta']]);
     return porDiaria('Meio de semana, mais de 1 diária', B.semanaMais[i]);
   }
-  // 4 pessoas (só Suíte): valor de 3 pessoas + adicional por diária paga (a cortesia não cobra).
+  // 4 pessoas (qualquer categoria): valor de 3 pessoas + adicional por diária paga (a cortesia não cobra).
   function calcular(p) {
     const quatro = p.hospedes === 4;
-    if (quatro && p.categoria !== 'Suíte') return { ok: false, incompleto: true };
     const r = tarifa(quatro ? { ...p, hospedes: 3 } : p);
     if (!quatro || !r.ok) return r;
     const add = P.adicionalPessoa, pagas = r.valores.reduce((s, [q, v]) => s + (v ? q : 0), 0);

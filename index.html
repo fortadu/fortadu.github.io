@@ -47,7 +47,7 @@ button:disabled{opacity:.45;cursor:default}
     <label>Data de entrada<input type="date" id="entrada"></label>
     <label>Data de saída<input type="date" id="saida"></label>
     <label>Categoria do apartamento<select id="categoria"><option value="">Escolha a categoria</option></select></label>
-    <label>Quantidade de hóspedes<select id="hospedes"><option value="1">1 pessoa</option><option value="2">2 pessoas</option><option value="3">3 pessoas</option><option value="4">4 pessoas (só Suíte)</option></select></label>
+    <label>Quantidade de hóspedes<select id="hospedes"><option value="1">1 pessoa</option><option value="2">2 pessoas</option><option value="3">3 pessoas</option><option value="4">4 pessoas</option></select></label>
   </div>
   <div class="acoes botoes">
     <label class="viajante"><input type="checkbox" id="viajante"><span>Viajante<small>Já ficou 6 diárias (ver histórico)</small></span></label>
@@ -88,8 +88,6 @@ function ajustarSaida() {
 }
 function mostrar() {
   const h = Number($('hospedes').value);
-  if (h === 4) $('categoria').value = 'Suíte'; // só a Suíte comporta 4 pessoas
-  $('categoria').disabled = h === 4;
   $('viajante').disabled = h > 2; // não existe tarifa viajante para 3 ou 4 pessoas
   if (h > 2) $('viajante').checked = false;
   const n = calcular.contarDiarias($('entrada').value, $('saida').value);
